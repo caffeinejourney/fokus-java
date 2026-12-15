@@ -15,7 +15,7 @@
         <module>core</module>
         <module>vision</module>
         <!-- <module>escritorio</module> -->
-        <!-- <module>servidor</module> -->
+        <module>servidor</module>
     </modules>
 
     <properties>

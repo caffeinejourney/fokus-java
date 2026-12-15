@@ -65,6 +65,17 @@ public class Rules {
         return now - st.since;
     }
 
+    /** Cuándo saltó por última vez el aviso de un tipo, o null. */
+    public Double lastOf(String key) {
+        State st = state.get(key);
+        return st == null ? null : st.last;
+    }
+
+    /** Hasta cuándo está silenciado un tipo (0 si no lo está). */
+    public double mutedUntil(String key) {
+        return muted.getOrDefault(key, 0.0);
+    }
+
     /** Segundos de espera configurados para un tipo, o null si aún no se ha comprobado. */
     public Double persistOf(String key) {
         State st = state.get(key);
@@ -111,8 +122,8 @@ public class Rules {
 
     /** Pomodoro: trabajo y descanso alternos, avanza un segundo por tick. */
     public static class Pomodoro {
-        public final int workS;
-        public final int breakS;
+        public int workS;
+        public int breakS;
         public String phase = "work";
         public int left;
 

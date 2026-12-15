@@ -1,0 +1,97 @@
+/* Mismo lenguaje visual que la web y la versión Python: tarjetas blancas, verde azulado para lo que va bien. */
+.root {
+    -ink: #10263b; -mute: #566b7c; -line: #dde6ed; -teal: #0c8f86; -tealbg: #e2f5f2;
+    -amber: #b86e0b; -ambg: #fff3e1; -red: #c43d3d; -redbg: #fdeaea; -violet: #6a4cc0; -vibg: #efeafc;
+    -navy: #2a4a68; -soft: #eef3f7; -bg: #f3f6f9; -side: #0f2c45;
+    -fx-font-size: 14px; -fx-text-fill: -ink; -fx-background-color: -bg;
+}
+.label { -fx-text-fill: -ink; }
+.page { -fx-background-color: -bg; -fx-padding: 24 28 28 28; -fx-spacing: 14; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: -bg; -fx-background: -bg; }
+.scroll-pane { -fx-padding: 0; -fx-background-insets: 0; }
+
+.side { -fx-background-color: -side; -fx-padding: 22 14 16 14; -fx-spacing: 4; }
+.side .label { -fx-text-fill: #9fb6ca; -fx-font-size: 12px; }
+.side .logo { -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold; }
+.side .logo-dot { -fx-text-fill: #35c6ba; -fx-font-size: 26px; -fx-font-weight: bold; }
+.side .toggle-button { -fx-text-fill: #c9d8e5; -fx-background-color: transparent; -fx-alignment: center-left;
+    -fx-padding: 11 12 11 12; -fx-background-radius: 10; -fx-font-weight: bold; -fx-font-size: 15px;
+    -fx-max-width: infinity; -fx-cursor: hand; }
+.side .toggle-button:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.side .toggle-button:selected { -fx-background-color: #1f4a6b; -fx-text-fill: white; }
+
+.card { -fx-background-color: white; -fx-border-color: -line; -fx-border-radius: 14; -fx-background-radius: 14;
+    -fx-padding: 16 18 18 18; -fx-spacing: 8; }
+.card.flat { -fx-border-color: transparent; }
+.demo { -fx-background-color: white; -fx-border-color: #b9c8d4; -fx-border-style: segments(6, 4);
+    -fx-border-radius: 14; -fx-background-radius: 14; -fx-padding: 16 18 18 18; -fx-spacing: 8; }
+.banner { -fx-background-color: -tealbg; -fx-border-color: #a9ddd6; -fx-border-radius: 12; -fx-background-radius: 12;
+    -fx-padding: 10 12 10 16; -fx-spacing: 10; }
+.hero { -fx-background-color: white; -fx-border-color: -line; -fx-border-radius: 14; -fx-background-radius: 14;
+    -fx-padding: 20 22 20 22; -fx-spacing: 18; }
+
+.h1 { -fx-font-size: 28px; -fx-font-weight: bold; }
+.h2 { -fx-font-size: 16px; -fx-font-weight: bold; }
+.big { -fx-font-size: 24px; -fx-font-weight: bold; }
+.value { -fx-font-size: 20px; -fx-font-weight: bold; }
+.kpi { -fx-font-size: 28px; -fx-font-weight: bold; }
+.bold { -fx-font-weight: bold; }
+.muted { -fx-text-fill: -mute; -fx-font-size: 13px; }
+.small { -fx-text-fill: -mute; -fx-font-size: 12px; -fx-font-weight: bold; }
+.box { -fx-background-color: -soft; -fx-background-radius: 10; -fx-padding: 10 12 10 12; }
+.error-box { -fx-background-color: -redbg; -fx-background-radius: 10; -fx-padding: 10 12 10 12; }
+.privacy { -fx-background-color: -tealbg; -fx-background-radius: 10; -fx-padding: 10 12 10 12; }
+
+.pill { -fx-background-color: -soft; -fx-text-fill: -mute; -fx-background-radius: 10; -fx-padding: 2 9 2 9;
+    -fx-font-size: 12px; -fx-font-weight: bold; }
+.pill.ok { -fx-background-color: -tealbg; -fx-text-fill: -teal; }
+.pill.warn { -fx-background-color: -ambg; -fx-text-fill: -amber; }
+.pill.bad { -fx-background-color: -redbg; -fx-text-fill: -red; }
+
+.button, .toggle-button { -fx-background-color: white; -fx-border-color: -line; -fx-border-radius: 10;
+    -fx-background-radius: 10; -fx-padding: 8 16 8 16; -fx-font-weight: bold; -fx-text-fill: -ink; -fx-cursor: hand; }
+.button:hover, .toggle-button:hover { -fx-border-color: #b9c8d4; }
+.button:disabled { -fx-opacity: 0.55; }
+.button.primary { -fx-background-color: -teal; -fx-border-color: -teal; -fx-text-fill: white; }
+.button.ghost { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -teal; -fx-padding: 8; }
+.button.danger { -fx-text-fill: -red; }
+.button.dangerfill { -fx-background-color: -red; -fx-border-color: -red; -fx-text-fill: white; }
+.chip { -fx-border-radius: 17; -fx-background-radius: 17; -fx-padding: 7 14 7 14; }
+.toggle-button.chip:selected { -fx-background-color: -vibg; -fx-border-color: -violet; -fx-text-fill: -violet; }
+.button.how { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -teal; -fx-padding: 0;
+    -fx-font-size: 12px; }
+
+.opt { -fx-border-color: -line; -fx-border-width: 2; -fx-border-radius: 14; -fx-background-radius: 14;
+    -fx-alignment: top-left; -fx-padding: 12 14 12 14; -fx-max-width: infinity; }
+.opt:selected { -fx-border-color: -teal; -fx-background-color: -tealbg; }
+
+.seg { -fx-background-color: -soft; -fx-background-radius: 12; -fx-padding: 4; -fx-spacing: 4; }
+.seg .toggle-button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 9; }
+.seg .toggle-button:selected { -fx-background-color: white; -fx-text-fill: -teal; }
+
+.titled-pane > .title { -fx-background-color: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 10 18 10 14;
+    -fx-background-radius: 14; -fx-border-color: -line; -fx-border-radius: 14; }
+.titled-pane:expanded > .title { -fx-background-radius: 14 14 0 0; -fx-border-radius: 14 14 0 0; }
+.titled-pane > .content { -fx-background-color: white; -fx-border-color: -line; -fx-border-width: 0 1 1 1;
+    -fx-border-radius: 0 0 14 14; -fx-background-radius: 0 0 14 14; -fx-padding: 6 18 14 18; }
+
+.progress-bar > .track { -fx-background-color: -line; -fx-background-radius: 3; -fx-pref-height: 6; }
+.progress-bar > .bar { -fx-background-radius: 3; -fx-padding: 3; -fx-background-insets: 0; }
+.progress-bar.ok > .bar { -fx-background-color: -teal; }
+.progress-bar.warn > .bar { -fx-background-color: -amber; }
+.progress-bar.bad > .bar { -fx-background-color: -red; }
+
+.payload { -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace; -fx-font-size: 12px; }
+.text-area .content { -fx-background-color: -soft; }
+.spinner { -fx-pref-width: 110; }
+.table-view { -fx-background-color: white; -fx-border-color: transparent; }
+.table-view .column-header { -fx-background-color: white; -fx-border-color: transparent transparent -line transparent; }
+.table-view .column-header .label { -fx-text-fill: -mute; -fx-font-size: 12px; -fx-font-weight: bold; }
+.table-row-cell { -fx-background-color: white; -fx-border-color: transparent transparent -line transparent; }
+
+.toast { -fx-background-color: -side; -fx-background-radius: 12; -fx-padding: 12 14 12 14; -fx-spacing: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 14, 0, 0, 4); }
+.toast .label { -fx-text-fill: white; -fx-font-size: 14px; }
+.toast .toast-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.preview { -fx-background-color: black; -fx-background-radius: 10; }
+.preview .label { -fx-text-fill: #9fb3c4; }

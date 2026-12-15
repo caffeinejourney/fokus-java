@@ -37,8 +37,16 @@ public class Session {
         public int moodCalib;
     }
 
-    /** Un aviso y cuándo saltó. */
-    public record AlertAt(String key, LocalDateTime at) {
+    /** Un aviso, cuándo saltó y si ya lo has marcado como «Entendido». */
+    public record AlertAt(String key, LocalDateTime at, boolean ack) {
+    }
+
+    /** Marca como «Entendido» el aviso de la posición i de {@link #alerts}. */
+    public void ack(int i) {
+        if (i >= 0 && i < alerts.size()) {
+            AlertAt a = alerts.get(i);
+            alerts.set(i, new AlertAt(a.key(), a.at(), true));
+        }
     }
 
     public final Store store;
@@ -303,7 +311,7 @@ public class Session {
         }
         for (String k : raised) {
             counts.merge(k, 1, Integer::sum);
-            alerts.add(0, new AlertAt(k, wall));
+            alerts.add(0, new AlertAt(k, wall, false));
             store.addAlert(id, k, wall, mid);
         }
         while (alerts.size() > 20) {

@@ -20,7 +20,7 @@ public class SimSource {
         FACES.put("surprise", Map.of("wide", 0.3, "binner", 0.2, "bouter", 0.2));
     }
 
-    public final boolean esp;
+    public boolean esp;
     private final Random rng;
     public double d = 64.0;
     public double l = 58.0;

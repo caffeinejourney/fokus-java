@@ -1,0 +1,7 @@
+Fokus
+Copyright 2026 Juan Torrico
+
+Este programa incluye, convertidos a formato ONNX, los modelos del Face Landmarker de MediaPipe
+(detector de caras, puntos de la cara y gestos) y la geometría de la cara de referencia, de Google LLC,
+publicados con la licencia Apache 2.0: https://github.com/google-ai-edge/mediapipe
+Archivos: vision/src/main/resources/es/fokus/vision/*.onnx y geometria.json

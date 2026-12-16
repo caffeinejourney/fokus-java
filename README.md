@@ -13,7 +13,7 @@ mismos textos y el mismo formato de datos.
 |---|---|
 | `core` | Medidas, cansancio, ánimo, reglas de avisos, pomodoro, sesión y almacenamiento en SQLite. No depende de la interfaz. |
 | `vision` | Detector de caras, 478 puntos de la cara, gestos (*blendshapes*) y pose de la cabeza. Usa los modelos de MediaPipe convertidos a ONNX y los ejecuta con ONNX Runtime. La cámara se lee con OpenCV. |
-| `escritorio` | Aplicación de escritorio con JavaFX. Tiene tres páginas: «Ahora», «Mi semana» y «Ajustes». Incluye un asistente de configuración y calibración. |
+| `escritorio` | Aplicación de escritorio con JavaFX, con perfiles por usuario. Tiene tres páginas: «Ahora», «Mi semana» y «Ajustes». Incluye un asistente de configuración y calibración. |
 | `servidor` | Servidor web con Spring Boot y cuentas de usuario, para usar Fokus desde el navegador en la red local. |
 
 ## Requisitos
@@ -42,6 +42,21 @@ mvn -pl escritorio javafx:run
 
 La primera vez se abre el asistente de configuración. En él eliges entre medir con la cámara o
 probar el modo demostración. Si eliges la cámara, el asistente te calibra a tu distancia habitual.
+
+### Perfiles
+
+Al abrir la app, cada persona elige su perfil y escribe su contraseña, o crea un perfil nuevo. Cada
+perfil tiene su propio historial, sus ajustes y su calibración. En la barra lateral está «Cambiar de
+perfil», y en Ajustes → Tus datos está «Borrar este perfil», que pide la contraseña.
+
+- Las contraseñas no se guardan: solo una sal aleatoria y su derivación con PBKDF2-HMAC-SHA256
+  (210 000 iteraciones).
+- Tras 5 intentos fallidos, ese perfil queda bloqueado un minuto.
+- La lista de perfiles está en `perfiles.json`. El primer perfil que se crea se queda con el
+  historial que ya hubiera en el equipo (`fokus.db`, el que comparte con la versión en Python). Los
+  demás guardan el suyo en `perfiles/<id>/fokus.db`.
+- La contraseña impide entrar al perfil de otra persona desde la app, pero los archivos no van
+  cifrados.
 
 Para comprobar que el modelo carga y que una sesión simulada funciona, sin abrir ninguna ventana:
 

@@ -95,3 +95,19 @@
 .toast .toast-title { -fx-font-size: 15px; -fx-font-weight: bold; }
 .preview { -fx-background-color: black; -fx-background-radius: 10; }
 .preview .label { -fx-text-fill: #9fb3c4; }
+
+/* pantalla de perfiles */
+.login { -fx-background-color: -side; -fx-padding: 24; }
+.login-card { -fx-spacing: 12; -fx-border-color: transparent; -fx-background-radius: 18; -fx-border-radius: 18; }
+.login-logo .logo { -fx-text-fill: -ink; -fx-font-size: 26px; -fx-font-weight: bold; }
+.login-logo .logo-dot { -fx-text-fill: -teal; -fx-font-size: 26px; -fx-font-weight: bold; }
+.login .text-field, .login .password-field { -fx-font-size: 15px; -fx-padding: 10 12 10 12; -fx-background-radius: 10;
+    -fx-border-color: -line; -fx-border-radius: 10; -fx-background-color: white; }
+.login .text-field:focused, .login .password-field:focused { -fx-border-color: -teal; }
+.toggle-button.perfil { -fx-background-color: -soft; -fx-background-radius: 22; -fx-border-color: -line;
+    -fx-border-radius: 22; -fx-padding: 9 16 9 16; -fx-font-weight: bold; -fx-font-size: 14px; -fx-cursor: hand; }
+.toggle-button.perfil:selected { -fx-background-color: -tealbg; -fx-border-color: -teal; -fx-text-fill: -teal; }
+.side .perfil-actual { -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; }
+.side .button.cambiar { -fx-background-color: transparent; -fx-border-color: #3b5f7d; -fx-text-fill: #c9d8e5;
+    -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 10 6 10; -fx-font-size: 12px; -fx-cursor: hand; }
+.side .button.cambiar:hover { -fx-background-color: rgba(255,255,255,0.08); }

@@ -289,7 +289,10 @@ public class VentanaPrincipal {
         }
         VBox gap = new VBox();
         VBox.setVgrow(gap, Priority.ALWAYS);
-        side.getChildren().addAll(gap, wrap("La cámara se analiza en tu equipo. No se graba ni se envía nada."));
+        show(perfilBox, false);
+        VBox.setMargin(perfilBox, new Insets(0, 0, 14, 0));
+        side.getChildren().addAll(gap, perfilBox,
+                wrap("La cámara se analiza en tu equipo. No se graba ni se envía nada."));
         return side;
     }
 
@@ -718,8 +721,9 @@ public class VentanaPrincipal {
         v.getChildren().add(adv);
 
         VBox d = card();
+        show(borrarPerfilBtn, false);
         HBox dr = new HBox(10, button("Ver la configuración guiada", null, () -> openWizard(0)),
-                button("Borrar todo el historial", "danger", this::wipe));
+                button("Borrar todo el historial", "danger", this::wipe), borrarPerfilBtn);
         d.getChildren().addAll(label("Tus datos", "h2"),
                 label("Se guardan solo en este equipo, cada pocos segundos mientras dura la sesión.", "muted"), dr);
         v.getChildren().add(d);
@@ -1731,10 +1735,28 @@ public class VentanaPrincipal {
         }
     }
 
-    /** Al cerrar la ventana: guarda la sesión y apaga la cámara. */
+    /** Al cerrar la ventana o cambiar de perfil: guarda la sesión y apaga la cámara. */
     void close() {
         timer.stop();
+        if (wizard != null) {
+            wizard.stage().close();
+        }
         end();
+        releaseCamera();
+    }
+
+    // ================================================================ perfiles
+
+    private final VBox perfilBox = new VBox(6);
+    private final Button borrarPerfilBtn = button("Borrar este perfil", "danger", null);
+
+    /** Muestra el perfil abierto en la barra lateral y activa «Cambiar de perfil» y «Borrar este perfil». */
+    void setPerfil(String nombre, Runnable cambiar, Runnable borrar) {
+        Button b = button("Cambiar de perfil", "cambiar", cambiar);
+        perfilBox.getChildren().setAll(label("Perfil"), label(nombre, "perfil-actual"), b);
+        show(perfilBox, true);
+        borrarPerfilBtn.setOnAction(e -> borrar.run());
+        show(borrarPerfilBtn, true);
     }
 
     // usados por la prueba automática
